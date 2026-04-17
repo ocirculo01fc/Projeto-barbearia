@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  background: #121212;
+
+  color: white;
+
+  line-height: 1.6;
+
+}
+.infos {
+
+  background: linear-gradient(135deg, #111111, #2c2c2c);
+
+  padding: 25px;
+
+  text-align: center;
+
+  border-bottom: 3px solid #c0392b;
+
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.4);
+
+  border-radius: 0 0 20px 20px;
+
+}
+
+
+
+#nome {
+
+  font-size: 32px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+}
+
+
+
+#slogan {
+
+  font-size: 18px;
+
+  color: #bbbbbb;
+
+  margin: 5px 0 10px 0;
+
+  font-style: italic;
+
+}
+
+
+
+#endereco {
+
+  display: flex;
+
+  justify-content: center;
+
+  margin: 25px 0;
+
+}
+
+
+#endereco a {
+
+  text-decoration: none;
+
+  background: #2c3e50;
+
+  color: white;
+
+  padding: 12px 22px;
+
+  border-radius: 12px;
+
+  font-size: 16px;
+
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.25);
+
+  transition: 0.25s ease;
+
+}
+
+
+#endereco a:hover {
+
+  background: #1abc9c;
+
+  transform: scale(1.05);
+
+}
+
+section {
+
+  padding: 40px 20px;
+
+}
+
+.section-title {
+
+  text-align: center;
+
+  margin-bottom: 25px;
+
+  font-size: 28px;
+
+  letter-spacing: 1px;
+
+  color: #c0392b;
+
+}
+
+.container {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 20px;
+
+  padding: 20px;
+
+}
+.card {
+
+  background: #1e1e1e;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.6);
+
+  transition: 0.3s ease;
+
+}
+
+
+
+.card:hover {
+
+  transform: translateY(-6px);
+
+  box-shadow: 0px 8px 18px rgba(0,0,0,0.8);
+
+}
+
+
+.card img {
+
+  width: 100%;
+
+  height: 160px;
+
+  object-fit: cover;
+
+  border-bottom: 2px solid #c0392b;
+
+}
+
+
+.card h3 {
+
+  font-size: 18px;
+
+  padding: 12px 15px 5px;
+
+}
+
+
+
+.card p {
+
+  padding: 0px 15px 10px;
+
+  color: #bbbbbb;
+
+  font-size: 14px;
+
+}
+.card strong {
+
+  display: block;
+
+  padding: 0px 15px 15px;
+
+  font-size: 16px;
+
+  color: #e74c3c;
+
+}
+
+.btn {
+
+  display: inline-block;
+
+  background: #c0392b;
+
+  color: white;
+
+  padding: 10px 20px;
+
+  border-radius: 25px;
+
+  text-decoration: none;
+
+  transition: 0.3s;
+
+}
+
+
+
+.btn:hover {
+
+  background: #e74c3c;
+
+}
+
+
+footer {
+
+  background: black;
+
+  text-align: center;
+
+  padding: 20px;
+
+  color: #999;
+
+  font-size: 14px;
+
+  margin-top: 30px;
+
+}
+
+::-webkit-scrollbar {
+
+  width: 8px;
+
+}
+
+
+
+::-webkit-scrollbar-track {
+
+  background: #111;
+
+}
+
+
+
+::-webkit-scrollbar-thumb {
+
+  background: #c0392b;
+
+  border-radius: 10px;
+
+}
+
+
+
+::-webkit-scrollbar-thumb:hover {
+
+  background: #e74c3c;
+
+}
+
+#modal {
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.85);
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+
+}
+
+.modal-conteudo {
+
+  background: #1e1e1e;
+
+  width: 90%;
+  max-width: 400px;
+
+  border-radius: 15px;
+
+  padding: 20px;
+
+  text-align: center;
+
+  position: relative;
+
+  animation: aparecer 0.25s ease;
+
+}
+
+
+.modal-conteudo img {
+
+  width: 100%;
+
+  max-height: 70vh;
+
+  object-fit: contain;
+
+  border-radius: 10px;
+
+  margin-bottom: 15px;
+
+  background: #000;
+
+}
+
+
+.modal-conteudo h2 {
+
+  margin-bottom: 10px;
+
+}
+
+
+.modal-conteudo p {
+
+  color: #bbbbbb;
+
+  margin-bottom: 10px;
+
+}
+
+
+.modal-conteudo strong {
+
+  color: #e74c3c;
+
+  font-size: 18px;
+
+}
+
+
+#fecharModal {
+
+  position: absolute;
+
+  right: 15px;
+  top: 10px;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+}
+
+
+@keyframes aparecer {
+
+  from {
+
+    transform: scale(0.85);
+    opacity: 0;
+
+  }
+
+  to {
+
+    transform: scale(1);
+    opacity: 1;
+
+  }
+
+}
+#fab {
+
+  position: fixed;
+
+  bottom: 20px;
+
+  right: 20px;
+
+  z-index: 999;
+
+}
+
+
+#fab a {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  width: 65px;
+
+  height: 65px;
+
+  background: #25D366;
+
+  border-radius: 50%;
+
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+
+  transition: 0.25s ease;
+
+}
+
+
+#fab a:hover {
+
+  transform: scale(1.12);
+
+}
+
+
+#fab img {
+
+  width: 38px;
+
+  height: 38px;
+
+}
+
+#categorias {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  background: #1a1a1a;
+
+  border-bottom: 2px solid #c0392b;
+
+}
+
+
+
+.categoria {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 8px 0;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+  border-radius: 12px;
+
+}
+
+
+
+.categoria img {
+
+  width: 42px;
+
+  height: 42px;
+
+  object-fit: contain;
+
+  background: #2a2a2a;
+
+  padding: 8px;
+
+  border-radius: 12px;
+
+  transition: 0.25s ease;
+
+}
+.categoria p {
+
+  font-size: 13px;
+
+  color: #bbbbbb;
+
+  margin: 0;
+
+}
+
+
+
+.categoria:hover img {
+
+  background: #c0392b;
+
+  transform: translateY(-3px);
+
+}
+
+
+
+.categoria.ativa {
+
+  background: #262626;
+
+}
+
+
+.categoria.ativa img {
+
+  background: #e74c3c;
+
+}
+
+
+.categoria.ativa p {
+
+  color: white;
+
+}
+
+#statusBar {
+
+  display: inline-block;
+
+  margin: 15px auto;
+
+  padding: 10px 18px;
+
+  border-radius: 25px;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+}
+
+.animarSaida {
+
+  animation: subirFade 0.6s forwards;
+
+}
+
+
+.animarEntrada {
+
+  animation: descerFade 0.6s forwards;
+
+}
+
+
+@keyframes subirFade {
+
+  from {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+  to {
+
+    opacity: 0;
+    transform: translateY(-25px);
+
+  }
+
+}
+
+
+@keyframes descerFade {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(25px);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+
+.aberto {
+
+  background: #27ae60;
+
+  color: white;
+
+}
+
+
+.fechado {
+
+  background: #e74c3c;
+
+  color: white;
+
+}
+
+
+.info {
+
+  background: #2c3e50;
+
+  color: white;
+
+}
+  </style>
+  <title>barbearia</title>
+</head>
+<body>
+<header class="infos">
+  <h3 id="nome">Guilherme Barbershop</h3>
+  <h4 id="slogan">Seja muito bem vindo, nosso papel é elevar sua autoestima e renovar seu visual.</h4>
+<address id="endereco">
+  <a 
+    href="https://www.google.com/maps/place/Guilherme+Barbershop+-+Av.+Ol%C3%ADvio+Maroja,+N%C2%BA+1085+-+Centro,+Ara%C3%A7agi+-+PB,+58270-000"
+    target="_blank"
+  >
+    📍 Ver localização no mapa
+  </a>
+</address>
+<p id="statusBar"></p>
+</header>
+
+<div id="categorias">
+<div class="categoria" onclick="carregar('cortes')">
+    <img src="https://i.imgur.com/GDDb8i5.png" alt="Cortes" />
+    <p>Cortes</p>
+  </div>
+  <div class="categoria" onclick="carregar('produtos')">
+    <img src="https://i.imgur.com/cCknk21.png" alt="Produtos" />
+    <p>Produtos</p>
+  </div>
+   <div class="categoria" onclick="carregar('trabalhos')">
+    <img src="https://i.imgur.com/5UCFa7T.png" alt="estilos" />
+    <p>Trabalhos</p>
+  </div>
+</div>
+
+<div id="carregar" class="container"></div>
+
+<div id="modal">
+
+  <div class="modal-conteudo">
+
+    <span id="fecharModal">&times;</span>
+
+    <img id="modal-img">
+
+    <h2 id="modal-nome"></h2>
+
+    <p id="modal-descricao"></p>
+
+    <strong id="modal-preco"></strong>
+
+  </div>
+
+</div>
+
+<div id="fab">
+  <a id="btnWhatsapp" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+  </a>
+</div>
+  <script>
+    
+function carregar(modo) {
+
+  if (modo === "cortes") {
+
+    fetch("https://raw.githubusercontent.com/ocirculo01fc/Dados/refs/heads/main/Cortes.json")
+      .then(resposta => resposta.json())
+      .then(produtos => {
+
+        const container = document.getElementById("carregar");
+
+        container.innerHTML = "";
+
+        produtos.forEach(produto => {
+
+          container.innerHTML += `
+  <div class="card"
+    onclick='abrirModal(
+      "${produto.nome}",
+      "${produto.img}",
+      "${produto.descricao}",
+      "${produto.preco}"
+    )'
+  >
+
+    <h3>${produto.nome}</h3>
+
+    <img src="${produto.img}">
+
+    <p>${produto.descricao}</p>
+
+    <strong>R$ ${produto.preco}</strong>
+
+  </div>
+`;
+
+        });
+
+      })
+      .catch(erro => {
+
+        console.log("Erro ao carregar produtos:", erro);
+
+      });
+
+  }  if (modo === "produtos") {
+
+    fetch("https://raw.githubusercontent.com/ocirculo01fc/Dados/refs/heads/main/Produtos.json")
+      .then(resposta => resposta.json())
+      .then(produtos => {
+
+        const container = document.getElementById("carregar");
+
+        container.innerHTML = "";
+
+        produtos.forEach(produto => {
+
+          container.innerHTML += `
+  <div class="card"
+    onclick='abrirModal(
+      "${produto.nome}",
+      "${produto.img}",
+      "${produto.descricao}",
+      "${produto.preco}"
+    )'
+  >
+
+    <h3>${produto.nome}</h3>
+
+    <img src="${produto.img}">
+
+    <p>${produto.descricao}</p>
+
+    <strong> R$ ${produto.preco}</strong>
+
+  </div>
+`;
+
+        });
+
+      })
+      .catch(erro => {
+
+        console.log("Erro ao carregar produtos:", erro);
+
+      });
+
+  }
+  
+  if (modo === "trabalhos") {
+
+    fetch("https://raw.githubusercontent.com/ocirculo01fc/Dados/refs/heads/main/trabalhos.json")
+      .then(resposta => resposta.json())
+      .then(produtos => {
+
+        const container = document.getElementById("carregar");
+
+        container.innerHTML = "";
+
+        produtos.forEach(produto => {
+
+          container.innerHTML += `
+  <div class="card"
+    onclick='abrirModal(
+      "${produto.nome}",
+      "${produto.img}",
+      "${produto.descricao}",
+      "${produto.preco}"
+    )'
+  >
+
+    <h3>${produto.nome}</h3>
+
+    <img src="${produto.img}">
+
+    <p>${produto.descricao}</p>
+
+    <strong>${produto.preco}</strong>
+
+  </div>
+`;
+
+        });
+
+      })
+      .catch(erro => {
+
+        console.log("Erro ao carregar produtos:", erro);
+
+      });
+
+  }
+
+}
+
+
+function abrirModal(nome, img, descricao, preco) {
+
+  document.getElementById("modal").style.display = "flex";
+
+  document.getElementById("modal-nome").innerText = nome;
+
+  document.getElementById("modal-img").src = img;
+
+  document.getElementById("modal-descricao").innerText = descricao;
+
+  document.getElementById("modal-preco").innerText = 'R$ ' + preco;
+
+}
+
+document.getElementById("fecharModal").onclick = function() {
+
+  document.getElementById("modal").style.display = "none";
+
+};
+
+
+
+
+window.onclick = function(event) {
+
+  if (event.target.id === "modal") {
+
+    document.getElementById("modal").style.display = "none";
+
+  }
+
+};
+
+
+function configurarWhatsapp() {
+
+  const numero = "554599742458";
+
+  const mensagem =
+    "Olá! Vim pelo catálogo e gostaria de mais informações.";
+
+  const link =
+    "https://wa.me/" +
+    numero +
+    "?text=" +
+    encodeURIComponent(mensagem);
+
+  document
+    .getElementById("btnWhatsapp")
+    .href = link;
+
+}
+
+document.querySelectorAll(".categoria").forEach(cat => {
+
+  cat.addEventListener("click", () => {
+
+    document.querySelectorAll(".categoria")
+      .forEach(c => c.classList.remove("ativa"));
+
+    cat.classList.add("ativa");
+
+  });
+
+});
+
+
+
+
+const statusBar = document.getElementById("statusBar");
+
+function verificarHorario() {
+
+  const hora = new Date().getHours();
+
+  if (hora >= 8 && hora < 11) {
+
+    return {
+      mensagem: "🟢 Bom dia! Aberto até 11:00",
+      classe: "aberto"
+    };
+
+  }
+
+  else if (hora >= 14 && hora < 18) {
+
+    return {
+      mensagem: "🟢 Boa tarde! Aberto até 18:00",
+      classe: "aberto"
+    };
+
+  }
+
+  else {
+
+    return {
+      mensagem: "🔴 Estamos fechados no momento",
+      classe: "fechado"
+    };
+
+  }
+
+}
+
+
+function mensagemPagamento() {
+
+  return {
+
+    mensagem: "💳 Aceitamos dinheiro, Pix e cartões",
+
+    classe: "info"
+
+  };
+
+}
+
+
+let alternar = true;
+
+
+function atualizarMensagem() {
+
+  statusBar.classList.add("animarSaida");
+
+
+  setTimeout(() => {
+
+    statusBar.classList.remove("aberto", "fechado", "info");
+
+
+    const dados = alternar
+      ? verificarHorario()
+      : mensagemPagamento();
+
+
+    statusBar.textContent = dados.mensagem;
+
+    statusBar.classList.add(dados.classe);
+
+
+    statusBar.classList.remove("animarSaida");
+
+    statusBar.classList.add("animarEntrada");
+
+
+    alternar = !alternar;
+
+  }, 600);
+
+}
+
+
+atualizarMensagem();
+
+setInterval(atualizarMensagem, 4000);
+
+configurarWhatsapp();
+carregar("cortes");
+    
+  </script>
+</body>
+</html>
